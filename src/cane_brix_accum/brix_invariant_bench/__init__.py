@@ -1,4 +1,23 @@
 from .api import BrixInvariantBench, generate_synthetic_stream
+from .hetero import (
+    ALIGN_TOLERANCE,
+    EFFECT_IDS,
+    TRIAL_RULE,
+    ArrivalBucket,
+    CipEmptyBatch,
+    HeteroScenario,
+    LoadProfile,
+    PathRunResult,
+    StrategyDecision,
+    build_hetero_scenario,
+    concurrent_rollback_storm,
+    effect_alignment_rows,
+    measure_path,
+    planner_probe_profiles,
+    run_hetero_mix_acceptance,
+    select_pack_strategy,
+    state_fingerprint,
+)
 from .types import (
     BenchMetrics,
     MemoryScalingPoint,
@@ -7,10 +26,27 @@ from .types import (
 )
 
 __all__ = [
+    "ALIGN_TOLERANCE",
+    "ArrivalBucket",
     "BenchMetrics",
     "BrixInvariantBench",
+    "CipEmptyBatch",
+    "EFFECT_IDS",
+    "HeteroScenario",
+    "LoadProfile",
     "MemoryScalingPoint",
     "ParityCaseResult",
     "ParitySuiteReport",
+    "PathRunResult",
+    "StrategyDecision",
+    "TRIAL_RULE",
+    "build_hetero_scenario",
+    "concurrent_rollback_storm",
+    "effect_alignment_rows",
     "generate_synthetic_stream",
+    "measure_path",
+    "planner_probe_profiles",
+    "run_hetero_mix_acceptance",
+    "select_pack_strategy",
+    "state_fingerprint",
 ]

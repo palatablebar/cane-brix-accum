@@ -1,0 +1,16 @@
+[PASS] healthz {'active_rule_version': 'evap-r1', 'lock_rev': 1, 'service': 'cane_brix_accum', 'status': 'ok'}
+[PASS] 41 hetero mixed buckets posted over HTTP 
+[PASS] CIP empty batch hetero-cip-empty-E1 active=0 masked=3
+[PASS] CIP empty batch hetero-cip-empty-E2 active=0 masked=3
+[PASS] CIP empty batch hetero-cip-empty-E3 active=0 masked=3
+[PASS] CIP empty batch hetero-cip-empty-E4 active=0 masked=3
+[PASS] CIP empty batch hetero-cip-empty-E5 active=0 masked=3
+[PASS] CIP empty batch hetero-cip-empty-all active=0 masked=5
+[PASS] HTTP r1 theta matches CLI acceptance baseline per effect {"E1": 0.0, "E2": 0.0, "E3": 0.043046836432, "E4": 0.129283755818, "E5": 0.214853792095}
+[PASS] concurrent HTTP duplicate replays + status reads []
+[PASS] register+activate full-param trial via HTTP 201
+[PASS] 6 trial-rule mixed batches accepted over HTTP 
+[PASS] rollback to r1 via HTTP evap-r1
+[PASS] HTTP rollback restores identical r1 thermal resistance {"E1": 0.0, "E2": 0.0, "E3": 0.043046836432, "E4": 0.129283755818, "E5": 0.214853792095}
+
+HTTP_REPLAY_RESULT=PASS failures=[]

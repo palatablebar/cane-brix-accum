@@ -14,7 +14,7 @@ def _resolve_argv(argv: Sequence[str] | None = None) -> list[str]:
     if raw:
         return raw
     default_cmd = os.environ.get("CANE_BRIX_DEFAULT_CMD", "demo").strip()
-    if default_cmd in ("demo", "bench", "fault-replay"):
+    if default_cmd in ("demo", "bench", "fault-replay", "hetero-mix"):
         return [default_cmd]
     return ["demo"]
 

@@ -36,6 +36,27 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_replay.add_argument("--items", type=int, default=75, help="Sample stream length")
 
+    p_hetero = sub.add_parser(
+        "hetero-mix",
+        help="Hetero-frequency mixed-batch alignment acceptance (staggered E1-E5 cadence/CIP)",
+    )
+    p_hetero.add_argument("--seed", type=int, default=20261210, help="Deterministic scenario seed")
+    p_hetero.add_argument(
+        "--horizon", type=float, default=480.0, help="Simulated process horizon seconds"
+    )
+    p_hetero.add_argument(
+        "--bucket-seconds", type=float, default=12.0, help="Arrival packing window seconds"
+    )
+    p_hetero.add_argument(
+        "--repeats", type=int, default=3, help="Timing repeats per packing path (median reported)"
+    )
+    p_hetero.add_argument(
+        "--concurrency-workers",
+        type=int,
+        default=6,
+        help="Worker budget for the concurrent rollback storm",
+    )
+
     p_serve = sub.add_parser("serve", help="Start pure-stdlib HTTP alignment API server")
     p_serve.add_argument("--host", default="127.0.0.1", help="Bind host")
     p_serve.add_argument("--port", type=int, default=8000, help="Bind port")
@@ -68,6 +89,16 @@ def run_cli_command(argv: Sequence[str] | None = None) -> tuple[int, dict[str, A
             result = orch.run_fault_replay(sample_count=max(20, args.items))
             code = 0 if result["all_checks_passed"] else 1
             return code, result
+
+        if args.command == "hetero-mix":
+            result = orch.run_hetero_mix(
+                seed=args.seed,
+                horizon_s=max(60.0, float(args.horizon)),
+                bucket_seconds=max(1.0, float(args.bucket_seconds)),
+                repeats=max(1, int(args.repeats)),
+                concurrency_workers=max(1, int(args.concurrency_workers)),
+            )
+            return (0 if result["all_passed"] else 1), result
 
         if args.command == "serve":
             server = create_http_server(orch, host=args.host, port=args.port)

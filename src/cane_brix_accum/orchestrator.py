@@ -4,7 +4,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
-from .brix_invariant_bench import BrixInvariantBench, generate_synthetic_stream
+from .brix_invariant_bench import (
+    BrixInvariantBench,
+    generate_synthetic_stream,
+    run_hetero_mix_acceptance,
+)
 from .calandria_merge import CalandriaMerger, ScaledMomentTuple
 from .evap_version_db import EvapVersionStore, RuleVersion
 from .fouling_grad_sched import FoulingGradScheduler
@@ -322,3 +326,29 @@ class EvaporatorOrchestrator:
             "checkpoint_digest": status["latest_digest"],
             "theta_by_effect": status["theta_by_effect"],
         }
+
+    def run_hetero_mix(
+        self,
+        *,
+        seed: int = 20261210,
+        horizon_s: float = 480.0,
+        bucket_seconds: float = 12.0,
+        repeats: int = 3,
+        concurrency_workers: int = 6,
+    ) -> dict[str, Any]:
+        """Run the hetero-frequency mixed-batch acceptance through this entry.
+
+        The returned report covers per-effect brix/thermal-resistance alignment
+        against the single-effect full-batch oracle, CIP empty-sample no-op
+        proof, full-parameter rule shadow trial with production r1 untouched,
+        rule switch plus concurrent rollback reproducibility, resource
+        guardrails, and the load-adaptive packing decision.
+        """
+        return run_hetero_mix_acceptance(
+            self,
+            seed=seed,
+            horizon_s=horizon_s,
+            bucket_seconds=bucket_seconds,
+            repeats=repeats,
+            concurrency_workers=concurrency_workers,
+        )
